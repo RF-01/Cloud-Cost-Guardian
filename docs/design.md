@@ -1037,14 +1037,12 @@ All the items that were under discussion have been decided (November 20, 2026): 
 
 The work is split into four lanes that can be built in parallel against a shared contract (`CONTRACT.md`). Each lane owns one folder in the repo.
 
-| Lane | Folder | Owner | Covers |
-|---|---|---|---|
-| A: Lifecycle engine | `engine/` | Reda | Step Functions workflows (EC2, EBS), generations and execution names, Catch and restarts, Remediation Lambda, Action Lambda + API Gateway routes (protect, postpone, restore), workflow alarms, the shared timeline helper |
-| B: Scanner | `scanner/` | Reda | Multi-region detection, metrics and classification, price table and cost estimates, tag copying, CloudTrail creator lookup, resolve / reopen |
-| C: Platform and delivery | `platform/` | Reda | Terraform base, team IAM users and group, guardrails, IAM review, VPC, EC2 networking, CloudFront and the password, SES + Notify Lambda (templates, tokens), SNS, DLQ alarm, Budgets, schedules, budget alert subscriber, the action API itself |
-| D: Data and dashboard | `dashboard/` | Reda | Daily cost and daily summary Lambdas, Digest Lambda + Bedrock summary, dashboard web app (charts, Ask box, rate limit, secret-header check) |
-
-*(The original split from the proposal — Roda: Terraform/IAM/Budgets; Ahmad: scanner; Khaled: remediation and alerts; Meryem: dashboard, testing, documentation — was replaced by these lanes when the new features were added.)*
+| Lane | Folder | Covers |
+|---|---|---|
+| A: Lifecycle engine | `engine/` | Step Functions workflows (EC2, EBS), generations and execution names, Catch and restarts, Remediation Lambda, Action Lambda + API Gateway routes (protect, postpone, restore), workflow alarms, the shared timeline helper |
+| B: Scanner | `scanner/` | Multi-region detection, metrics and classification, price table and cost estimates, tag copying, CloudTrail creator lookup, resolve / reopen |
+| C: Platform and delivery | `platform/` | Terraform base, team IAM users and group, guardrails, IAM review, VPC, EC2 networking, CloudFront and the password, SES + Notify Lambda (templates, tokens), SNS, DLQ alarm, Budgets, schedules, budget alert subscriber, the action API itself |
+| D: Data and dashboard | `dashboard/` | Daily cost and daily summary Lambdas, Digest Lambda + Bedrock summary, dashboard web app (charts, Ask box, rate limit, secret-header check) |
 
 ### 23.2 Testing notes
 
@@ -1084,7 +1082,7 @@ Console-only steps, with the reason for each, are kept in `docs/manual-setup.md`
 - **Repo:** private GitHub repository. Key files: `CONTRACT.md` (shared data formats and interfaces between the lanes; wins over this document on interfaces), `docs/design.md` (this file), `docs/manual-setup.md`.
 - **Branching:** everyone works on `main`; pull with rebase before every push; each lane edits only its own folder.
 - **Terraform state:** in an S3 bucket created by `bootstrap/`, with S3 native locking. `infra/shared` holds account-wide resources (one copy); `infra/stack` deploys a full Guardian.
-- **Personal stacks:** each person deploys their own copy with a name prefix (e.g., `cg-reda-`) and their own state, in dry-run, scoped by the `guardian:dev-scope` tag. The final team stack is deployed once for integration testing and the demo.
+- **Personal stacks:** each person deploys their own copy with a name prefix (e.g., `cg-<name>-`) and their own state, in dry-run, scoped by the `guardian:dev-scope` tag. The final team stack is deployed once for integration testing and the demo.
 - **Approvals:** a person approves every `terraform apply`, `destroy` or deleting command.
 
 ## 24. Open decisions
