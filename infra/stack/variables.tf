@@ -37,7 +37,7 @@ variable "dry_run" {
 
   validation {
     condition     = var.dry_run || var.team_stack
-    error_message = "dry_run must be true unless team_stack is true. CLAUDE.md: keep DRY_RUN=true in every personal stack; only the final team test turns it off."
+    error_message = "dry_run must be true unless team_stack is true: keep DRY_RUN=true in every personal stack; only the final team test turns it off."
   }
 }
 

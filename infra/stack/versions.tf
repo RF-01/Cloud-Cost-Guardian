@@ -1,5 +1,5 @@
 # infra/stack — one full copy of the Guardian (a personal stack, or the team stack).
-# Each lane adds only its own `module` block in main.tf (CLAUDE.md).
+# Each lane adds only its own `module` block in main.tf.
 # State: s3://cost-guardian-tfstate-<account id>/stacks/<name_prefix>/terraform.tfstate (one per person).
 #
 # First time (bucket and key are both passed at init):

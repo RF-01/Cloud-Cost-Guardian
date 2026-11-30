@@ -1,6 +1,6 @@
 # Cloud Cost Guardian — Full Project Design
 
-> **Purpose of this file:** the single, complete description of the Cloud Cost Guardian project for the whole team (and for any AI assistant helping us). It combines the original design with all the new features and decisions, and **replaces** `cloud-cost-guardian-project.md` and `cloud-cost-guardian-new-features.md` as the reference. Anyone should be able to understand the goals, design, rules and decisions from this file alone.
+> **Purpose of this file:** the single, complete description of the Cloud Cost Guardian project for the whole team. It combines the original design with all the new features and decisions, and **replaces** `cloud-cost-guardian-project.md` and `cloud-cost-guardian-new-features.md` as the reference. Anyone should be able to understand the goals, design, rules and decisions from this file alone.
 
 ---
 
@@ -11,7 +11,7 @@
 | Course | CMPS 297U – Cloud Computing (AUB) |
 | Deliverable | Team project: proposal (submitted October 11, 2026), then implementation and demo |
 | Team | Roda Fadlallah, Ahmad El Amine, Khaled Sabeh Ayoun, Meryem Saadouni |
-| Status | Setup started (November 20, 2026): Terraform state bucket, account budget alert, Git repo, first IAM user. Implementation follows `CONTRACT.md` and `CLAUDE.md` (§23.4). |
+| Status | Setup started (November 20, 2026): Terraform state bucket, account budget alert, Git repo, first IAM user. Implementation follows `CONTRACT.md` (§23.4). |
 | Last updated | November 20, 2026 (v3) |
 | AWS account | One shared sandbox account used only for this project, on the AWS **free plan** (with Free Tier credits) |
 | Regions | **All enabled regions** are scanned (§8.1). The Guardian itself is deployed in us-west-2 (US West, Oregon). |
@@ -786,7 +786,7 @@ Emails to individual owners are sent with **Amazon SES**. SNS is kept only for a
   - the account budget (§11.2) as the last safety net, since it covers Bedrock spending too.
 - If Bedrock fails, the digest is sent without the summary.
 
-**Setup (decided, #15, Nov 23 2026):** **Amazon Nova 2 Lite**, called from us-west-2 through the US geo inference profile `us.amazon.nova-2-lite-v1:0` (Nova 2 Lite supports only inference-profile calls; the profile routes to us-east-1, us-east-2 and us-west-2). No access step is needed: Amazon models are enabled by default (availability check: `AUTHORIZED`). Anthropic models were set aside: on Bedrock they are AWS Marketplace products (subscription on first call, needs a payment method, plus a use-case form), which is risky on the free plan (§8.7). Reasoning stays off (no reasoning config is ever sent). Limits: 30 questions per day, 500 output tokens per answer, questions at most 500 characters (`CONTRACT.md` §6).
+**Setup (decided, #15, Nov 23 2026):** **Amazon Nova 2 Lite**, called from us-west-2 through the US geo inference profile `us.amazon.nova-2-lite-v1:0` (Nova 2 Lite supports only inference-profile calls; the profile routes to us-east-1, us-east-2 and us-west-2). No access step is needed: Amazon models are enabled by default (availability check: `AUTHORIZED`). Third-party models were set aside: on Bedrock they are AWS Marketplace products (subscription on first call, needs a payment method, plus a use-case form), which is risky on the free plan (§8.7). Reasoning stays off (no reasoning config is ever sent). Limits: 30 questions per day, 500 output tokens per answer, questions at most 500 characters (`CONTRACT.md` §6).
 
 Permission, for the digest Lambda and the dashboard instance role, nothing else: `bedrock:InvokeModel` on the inference profile `arn:aws:bedrock:us-west-2:<account>:inference-profile/us.amazon.nova-2-lite-v1:0` **and** on the foundation model in each region the profile routes to: `arn:aws:bedrock:us-east-1::foundation-model/amazon.nova-2-lite-v1:0`, `arn:aws:bedrock:us-east-2::foundation-model/amazon.nova-2-lite-v1:0`, `arn:aws:bedrock:us-west-2::foundation-model/amazon.nova-2-lite-v1:0`.
 
@@ -1081,11 +1081,11 @@ Console-only steps, with the reason for each, are kept in `docs/manual-setup.md`
 
 ### 23.4 Repository and ways of working
 
-- **Repo:** private GitHub repository. Key files: `CLAUDE.md` (rules for everyone, including AI coding assistants), `CONTRACT.md` (shared data formats and interfaces between the lanes; wins over this document on interfaces), `docs/design.md` (this file), `docs/manual-setup.md`.
+- **Repo:** private GitHub repository. Key files: `CONTRACT.md` (shared data formats and interfaces between the lanes; wins over this document on interfaces), `docs/design.md` (this file), `docs/manual-setup.md`.
 - **Branching:** everyone works on `main`; pull with rebase before every push; each lane edits only its own folder.
 - **Terraform state:** in an S3 bucket created by `bootstrap/`, with S3 native locking. `infra/shared` holds account-wide resources (one copy); `infra/stack` deploys a full Guardian.
 - **Personal stacks:** each person deploys their own copy with a name prefix (e.g., `cg-reda-`) and their own state, in dry-run, scoped by the `guardian:dev-scope` tag. The final team stack is deployed once for integration testing and the demo.
-- **AI assistance:** the team builds with AI coding assistants; `CLAUDE.md` requires asking a person before any `terraform apply`, `destroy` or deleting command.
+- **Approvals:** a person approves every `terraform apply`, `destroy` or deleting command.
 
 ## 24. Open decisions
 

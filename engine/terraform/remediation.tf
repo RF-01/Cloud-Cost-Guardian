@@ -55,7 +55,7 @@ resource "aws_iam_role" "remediation" {
   assume_role_policy = data.aws_iam_policy_document.lambda_assume.json
 }
 
-# Least privilege (design §16.1, CLAUDE.md safety rules). Resources in every region: the scanner covers
+# Least privilege (design §16.1 safety rules). Resources in every region: the scanner covers
 # all enabled regions, so the workflows act there too. Never DeleteSnapshot or ReleaseAddress.
 data "aws_iam_policy_document" "remediation" {
   statement {

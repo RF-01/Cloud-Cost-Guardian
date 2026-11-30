@@ -4,7 +4,7 @@ name_prefix = "cg-yourname-"
 owner_email = "you@mail.aub.edu"
 aws_profile = "guardian"
 
-# Personal stacks: keep these two as they are (CLAUDE.md).
+# Personal stacks: keep these two as they are (see README §8).
 team_stack = false
 dry_run    = true
 

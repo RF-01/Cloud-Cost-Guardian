@@ -41,7 +41,7 @@ EXPECTED_ROLES = {
 # Roles that may exist but are not deployed yet (reported as "not deployed", not as missing). None since #42.
 OPTIONAL_ROLES: dict = {}
 
-# H1: never granted to any Guardian role (design §16.1, CLAUDE.md).
+# H1: never granted to any Guardian role (design §16.1).
 NEVER_GRANTED = ["ec2:DeleteSnapshot", "ec2:ReleaseAddress"]
 
 # H5: privilege escalation actions never granted in a permission policy.

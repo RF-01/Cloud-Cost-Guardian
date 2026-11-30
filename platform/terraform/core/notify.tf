@@ -6,7 +6,7 @@ locals {
   notify_src    = "${local.repo_root}/platform/src/notify"
   common_src    = "${local.repo_root}/common"
   notify_name   = "${var.name_prefix}notify"
-  notify_common = fileset(local.common_src, "**/*.py") # empty until common/ exists (CLAUDE.md: every zip includes common/)
+  notify_common = fileset(local.common_src, "**/*.py") # empty until common/ exists (every zip includes common/)
 }
 
 data "archive_file" "notify" {
